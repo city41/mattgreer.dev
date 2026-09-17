@@ -1,0 +1,16 @@
+{
+	"title": "Making a game for the GBA and PC from the same codebase",
+	"date": "2026-09-17",
+	"type": "technical article",
+	"tags": [
+		"Retro gaming",
+		"Game dev",
+		"Game Boy Advance",
+		"Modern gaming",
+		"SDL"
+	],
+	"description": [
+		"Why and how I am making a game for two very different platforms."
+	],
+	"imgAlt": "An early screenshot of my new game"
+}
