@@ -80,7 +80,7 @@ I started by extracting the engine I had developed for Pixel Pup and building an
 ```c
 #include "sprites.h"
 
-static const struct SpriteDef mySpriteDef { ... };
+static const struct SpriteDef mySpriteDef = { ... };
 
 ...
 int spriteHandle = sprites_load(&mySpriteDef);
@@ -113,7 +113,7 @@ int sprites_load(const struct SpriteDef *def) {
 
 The above code snippets are not actual code and simplified, but you get the idea.
 
-Each platform's Makefile will pull in all common files, and the platform specific files. I worked to minimize how often I need specific platform implementations. Once I had the basics like sprites, backgrounds, fonts and audio in place, I found the vast majority of the engine is platform agnostic. So far the game itself has some platform specific files, but overall they are quite rare. Granted it's early in development, this may change :)
+Each platform's Makefile pulls in all common files, and the platform specific files. I worked to minimize how often I need specific platform implementations. Once I had the basics like sprites, backgrounds, fonts and audio in place, I found the vast majority of the engine is platform agnostic. So far the game itself has some platform specific files, but overall they are quite rare. Granted it's early in development, this may change :)
 
 ## Keeping the overall GBA aesthetic
 
