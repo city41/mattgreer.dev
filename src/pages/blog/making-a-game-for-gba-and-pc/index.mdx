@@ -104,10 +104,10 @@ int sprites_load(const struct SpriteDef *def) {
 
 // sprites.sdl.c
 int sprites_load(const struct SpriteDef *def) {
-	struct SDLSprite *s = sprites[spriteCount++];
-	s->texture = IMG_LoadTexture(renderer, def->file);
+	struct SDLSprite *sp = sprites[spriteCount++];
+	sp->texture = IMG_LoadTexture(renderer, def->file);
 
-	return s->handle;
+	return sp->handle;
 }
 ```
 
