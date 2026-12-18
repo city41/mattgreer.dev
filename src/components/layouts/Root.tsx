@@ -56,11 +56,10 @@ function Root({
 			</Header>
 			<main
 				role="main"
-				className="mt-12 sm:mt-24 px-8 sm:px-0 sm:max-w-6xl sm:mx-auto flex-auto"
+				className="my-12 sm:mt-24 px-8 sm:px-0 sm:max-w-6xl sm:mx-auto flex-auto"
 			>
 				{children}
 			</main>
-			<Footer className="mt-16 sm:mt-24" />
 		</div>
 	);
 }

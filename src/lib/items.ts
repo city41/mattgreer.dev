@@ -57,7 +57,7 @@ function getMetaDescription(meta: MetaAndDescriptionData): string {
 	}
 }
 
-function getItems(root: 'articles' | 'projects' | 'blog'): FeatureItem[] {
+function getItems(root: 'blog'): FeatureItem[] {
 	const pagesPath = path.resolve(
 		getConfig().serverRuntimeConfig.PROJECT_ROOT,
 		'pages',
@@ -126,14 +126,6 @@ export function getAllBlogItems(
 	}
 }
 
-export function getAllProjectItems(): FeatureItem[] {
-	const projects = getItems('projects');
-
-	return projects.sort((a, b) => {
-		return a.projectPagePriority - b.projectPagePriority;
-	});
-}
-
 export function getAllItems(): FeatureItem[] {
-	return getAllProjectItems().concat(getAllBlogItems());
+	return getAllBlogItems();
 }

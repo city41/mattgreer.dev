@@ -21,7 +21,7 @@ function FocalColorLink({
 	title,
 	children,
 }: FocalColorLinkProps) {
-	const relProps = external ? { rel: 'noopener' } : {};
+	const relProps = external ? { rel: 'noopener noreferrer' } : {};
 
 	const targetProps = target ? { target } : {};
 

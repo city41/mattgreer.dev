@@ -36,10 +36,6 @@ function getTags(root: 'articles' | 'projects' | 'blog'): string[] {
 	return Array.from(new Set(tags));
 }
 
-export function getAllProjectTags(): string[] {
-	return getTags('projects');
-}
-
 export function getAllArticleTags(): string[] {
 	return getTags('articles');
 }
