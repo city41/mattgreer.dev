@@ -1,0 +1,8 @@
+{
+	"title": "Using an Alchitry Cu V2 with open source tools",
+	"date": "2026-12-18",
+	"type": "technical article",
+	"tags": ["fpga", "open source"],
+	"description": ["Get your Alchitry running with Apio and the like"],
+	"imgAlt": "An Alchitry CU V2 fpga board"
+}

@@ -1,0 +1,102 @@
+STANDARD(LVCMOS33) { // standard 3.3V IO standard
+    // add pin constraints here
+    // pin SIGNAL PORT OPTIONAL_ATTRIBUTES
+    pin a[0] A3
+    pin a[1] A4
+    pin a[2] A5
+    pin a[3] A6
+    
+    pin a[4] A9
+    pin a[5] A10
+    pin a[6] A11
+    pin a[7] A12
+    
+    pin a[8] A15
+    pin a[9] A16
+    pin a[10] A17
+    pin a[11] A18
+    
+    pin a[12] A21
+    pin a[13] A22
+    pin a[14] A23
+    pin a[15] A24
+    
+    pin a[16] A27
+    pin a[17] A28
+    pin a[18] A29
+    pin a[19] A30
+    
+    pin a[20] A33
+    pin a[21] A34
+    pin a[22] A35
+    pin a[23] A36
+    
+    pin a[24] A39
+    pin a[25] A40
+    pin a[26] A41
+    pin a[27] A42
+    
+    pin a[28] A45
+    pin a[29] A46
+    pin a[30] A47
+    pin a[31] A48
+    
+    pin a[32] A51
+    pin a[33] A52
+    pin a[34] A53
+    pin a[35] A54
+    
+    pin a[36] A57
+    pin a[37] A58
+    pin a[38] A59
+    pin a[39] A60
+    
+    pin a[40] A63
+    pin a[41] A64
+    pin a[42] A65
+    pin a[43] A66
+    
+    pin a[44] A69
+    pin a[45] A70
+    pin a[46] A71
+    pin a[47] A72
+    
+    pin a[48] A75
+    pin a[49] A76
+    pin a[50] A77
+    pin a[51] A78
+
+    pin b[0] B3
+    pin b[1] B4
+    pin b[2] B5
+    pin b[3] B6
+    
+    pin b[4] B9
+    pin b[5] B10
+    pin b[6] B11
+    pin b[7] B12
+    
+    pin b[8] B15
+    pin b[9] B16
+    pin b[10] B17
+    pin b[11] B18
+    
+    pin b[12] B21
+    pin b[13] B22
+    pin b[14] B23
+    pin b[15] B24
+    
+    pin b[16] B27
+    pin b[17] B28
+    pin b[18] B29
+    pin b[19] B30
+    
+    pin b[20] B33
+    pin b[21] B34
+    pin b[22] B35
+    pin b[23] B36
+    
+    pin b[24] B39
+    pin b[26] B41
+    pin b[27] B42
+}

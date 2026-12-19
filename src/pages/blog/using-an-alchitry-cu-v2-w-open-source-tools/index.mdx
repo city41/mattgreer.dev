@@ -1,0 +1,205 @@
+import { Article } from '../../../components/layouts/Article';
+import meta from './meta.json';
+
+export default ({ children }) => (
+	<Article
+		{...meta}
+		img={require('./feature.png').default.src}
+		socialMediaImg={require('./twitter.png').default.src}
+		intro="Get your Alchitry running with Apio and the like"
+	>
+		{children}
+	</Article>
+);
+
+By default the Alchitry boards are designed be used with the Alchitry Labs IDE. Using them with more conventional fpga tools like Apio is possible, but not immediately obvious how. Here is the blog post I wish existed when I was fumbling through this.
+
+<pitfall>
+	I am brand new to FPGAs. I am mostly writing this post for myself so I don't
+	forget.
+</pitfall>
+
+## Step one: install your tools
+
+Grab the [Alchitry Labs installer](https://alchitry.com/Alchitry-Labs-V2/download.html) and install it. Yes, you will still need it, but only for some minor things. Also [install Apio](https://fpgawars.github.io/apio/docs/installing-apio-cli/). Apio is a wrapper on top of tools like [Yosys](https://github.com/YosysHQ/yosys) and [nextpnr](https://github.com/YosysHQ/nextpnr). If you install Apio, it will install those underlying tools for you.
+
+You will also need [openFPGALoader](https://github.com/trabucayre/openFPGALoader). I am using Ubuntu and it is available in the main Ubuntu repository (`apt install openfpgaloader`), so likely an installer is available for whatever OS you are using.
+
+## Get your constraint files setup
+
+This is the real gotcha and the part that took the longest. Alchitry Labs has its own constraints file format called `.acf` (Alchitry constraints file). This is a completely different format from `.pcf` files used with Verilog. If you want to program your fpga using Apio, `.acf` files won't cut it, you will need `.pcf` constraint files.
+
+## Generate pcf files using Alchitry Labs
+
+The basic idea is to create a project in Alchitry Labs, build it, then look in the build output to find the `.pcf` file it generated. Grab that file and you're golden.
+
+1. Open up Alchitry Labs and create a new project. In the new project dialog set the board to "Alchitry Cu V2" and the template to "Io V2 Demo", then click "Create Project".
+
+2. You will see in the file tree to the left, under Constraint files, `alchitry.acf` and `io_v2.acf`. If you peak inside them, you will see the template already set them up for you.
+
+3. Click the hammer button to build the project. It will probably error with "Couldn't find iCEcube2!", but that's fine. The only part of the build you care about is the `.pcf` file.
+
+4. Navigate to where your project is located on your filesystem. Head to `<your-project>/build/constraint`, in this directory you will find `merged_constraints.pcf`, that's what you are after.
+
+`merged_constraints.pcf` has the pin names for the main Alchitry Cu V2 board, as well as the Io board (since we used the Io board template).
+
+### Generating a constraint file for the Br breakout board
+
+If you have the Br breakout board, generating the `.pcf` file is more work. Create a new Alcitry Cu V2 project in Alchitry Labs, this time just use the base template.
+
+Create a new constraints file, I called mine `br.acf`.
+
+The breakout board has two banks, A and B. Each pin within these banks has a number. Within an Alchitry Lab project, your `.acf` file will refer to pins based on which bank it is in, and its number, like `A4` or `B10`. When Alchitry Labls generates the pcf file, it will map these names to the actual pin names the fpga uses.
+
+In `br.acf`, create all of the pins, like this...
+
+```
+STANDARD(LVCMOS33) { // standard 3.3V IO standard
+    // add pin constraints here
+    // pin SIGNAL PORT OPTIONAL_ATTRIBUTES
+    pin a[0] A3
+    pin a[1] A4
+    pin a[2] A5
+    pin a[3] A6
+
+    pin a[4] A9
+    pin a[5] A10
+    pin a[6] A11
+    pin a[7] A12
+
+	...
+
+	in b[0] B3
+    pin b[1] B4
+    pin b[2] B5
+    pin b[3] B6
+
+    pin b[4] B9
+    pin b[5] B10
+    pin b[6] B11
+    pin b[7] B12
+
+	...
+}
+```
+
+Bank A is fully connected to the fpga, so your constraint file should include all of them. Bank B is only partially connected, and so only a subset of pins will be present. [Here is my br.acf you can just download and use](/br.acf).
+
+Now you need to use every single pin in the project's module, or else Alchitry Labs will skip them when generating the `.pcf`. This simple module will do it:
+
+```
+module alchitry_top (
+    output led[8],
+    input a[52],
+    input b[27]
+) {
+    always {
+        led = a[3] & b[4]
+    }
+}
+```
+
+Now build this project, and grab the `merged_constraintss.pcf` file as before.
+
+Now you have all the pin constraints available to build constraints for your projects.
+
+## Create a project in Apio
+
+The easiest way to get started is to use Apio's alchitry-cu example. From an empty directory you want your project to reside in:
+
+```sh
+apio examples fetch alchitry-cu/blinky
+```
+
+<wisdom>
+	You can get a list of all the available examples with "apio examples list"
+</wisdom>
+
+This will drop five files into the directory. The most important one is `apio.ini` which tells the apio tools you are using Alchitry CU, so that the underlying tools like Yosys and nextpnr know what board they are working with.
+
+You can see this in `apio build`'s output:
+
+```sh
+yosys -p "synth_ice40 -top main -json _build/default/hardware.json " -q -DSYNTHESIZE main.v
+
+nextpnr-ice40 --hx8k --package cb132 --json _build/default/hardware.json --asc _build/default/hardware.asc --report _build/default/hardware.pnr --pcf alchitry_cu_v2.pcf -q
+```
+
+The `synth_ice40` in the Yosys command is what is telling it which type of fpga chip your board has (the Alchitry Cu V2 has a Lattice ICE fpga chip), and for nextprn you can see `-ice40 --hx8k --package cb132`, which are the parameters it needs to know exactly which fpga chip it is working with. And to tie it all together, under features on the [Alchitry Cu V2 page](https://shop.alchitry.com/products/alchitry-cu-v2) you can see the fpga chip is an `ICE40HX8K-CB132`.
+
+There is one problem, this project was meant for the Alchitry Cu V1 board, we are using V2.
+
+### Alter the project for Cu V2
+
+Replace the `pinout.pcf` with a `.pcf` file for the main board we generated above. For simplicity, here is that file:
+
+```pcf
+set_io clk P7
+set_io rst_n P8
+set_io led[0] J11
+set_io led[1] K11
+set_io led[2] G12
+set_io led[3] H12
+set_io led[4] K14
+set_io led[5] J12
+set_io led[6] L14
+set_io led[7] K12
+set_io usb_rx P14
+set_io usb_tx M9
+```
+
+Then update `main.v`, change the name of `sys_clk` to `clk` and `leds` to `led` to match the pcf file (or alternatively change the pcf. Either way, the files need to match each other).
+
+### Build the project
+
+run `apio build` to build it
+
+### Upload it to your board
+
+For me, `apio upload` was not working to upload the binary to the board. But as I am writing this, it just did? I'm ... not sure why.
+
+Well, try `apio upload`, you might get lucky like I just did.
+
+If you find it fails at the verify step with the error `Found difference between flash and file! ABORT.`, then you are in the same boat I was in.
+
+You can work around this by using openFPGALoader to upload it:
+
+```sh
+openFPGALoader -b ice40_generic _build/default/hardware.bin
+```
+
+This has always worked for me.
+
+You can also ask openFPGALoader to verify the upload by passing a `--verify` argument to it. You might find doing that errors out:
+
+```sh
+openFPGALoader --verify -b ice40_generic _build/default/hardware.bin
+empty
+Jtag frequency : requested 6.00MHz   -> real 6.00MHz
+Parse file DONE
+Detected: microchip SST26VF032B 64 sectors size: 32Mb
+00
+Detected: microchip SST26VF032B 64 sectors size: 32Mb
+Non Volatile
+Erasing: [==================================================] 100.00%
+Done
+Writing: [==================================================] 100.00%
+Done
+Verifying write (May take time)
+*** buffer overflow detected ***: terminated
+Aborted (core dumped)
+```
+
+So, at least for now, I just don't verify the upload. _shrug_.
+
+But like I said, `apio upload` just worked for me, and that does verify the upload, so maybe you'll get lucky too...
+
+## Conclusion
+
+And that should be enough to get you going. I'm very new to fpgas, so maybe I just don't know enough yet, but I found the way Alchitry did this to be ... not needed? At the very least I wish there was an easier way to get the proper pin information you need to make a verilog `.pcf` file without fumbling around with Alchitry Labs.
+
+Oh and if it helps, here are my generated `.pcf` files with all of the pin definitions:
+
+- [base Alchitry Cu V2 board](/constraints/alchitry_cu_v2.pcf)
+- [Alchitry Cu V2 board with Io board](/constraints/alchitry_cu_v2_w_io.pcf)
+- [Alchitry Cu V2 board with Br board](/constraints/alchitry_cu_v2_w_br.pcf)

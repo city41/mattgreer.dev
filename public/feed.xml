@@ -4,7 +4,7 @@
         <title>Matt Greer</title>
         <link>https://mattgreer.dev</link>
         <description>Mostly web dev and game dev related articles</description>
-        <lastBuildDate>Thu, 17 Sep 2026 16:53:39 GMT</lastBuildDate>
+        <lastBuildDate>Sat, 19 Dec 2026 02:41:00 GMT</lastBuildDate>
         <docs>https://validator.w3.org/feed/docs/rss2.html</docs>
         <generator>https://github.com/jpmonette/feed</generator>
         <language>en</language>
@@ -15,6 +15,14 @@
         </image>
         <copyright>Copyright Matt Greer</copyright>
         <atom:link href="https://mattgreer.dev/feed.xml" rel="self" type="application/rss+xml"/>
+        <item>
+            <title><![CDATA[Using an Alchitry CU V2 with open source tools]]></title>
+            <link>https://mattgreer.dev/blog/using-an-alchitry-cu-w-open-source-tools</link>
+            <guid>https://mattgreer.dev/blog/using-an-alchitry-cu-w-open-source-tools</guid>
+            <pubDate>Fri, 18 Dec 2026 00:00:00 GMT</pubDate>
+            <description><![CDATA[Get your Alchitry running with Apio and the like]]></description>
+            <author>matt.e.greer@gmail.com (Matt Greer)</author>
+        </item>
         <item>
             <title><![CDATA[Making a game for the GBA and PC from the same codebase]]></title>
             <link>https://mattgreer.dev/blog/making-a-game-for-gba-and-pc</link>
