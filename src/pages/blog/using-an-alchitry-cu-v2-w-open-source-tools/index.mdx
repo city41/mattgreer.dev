@@ -27,7 +27,7 @@ You may also need [openFPGALoader](https://github.com/trabucayre/openFPGALoader)
 
 ## Get your constraint files setup
 
-This is the real gotcha and the part that took the longest. Alchitry Labs has its own constraints file format called `.acf` (Alchitry constraints file). This is a completely different format from `.pcf` files used with Verilog. If you want to program your fpga using Apio, `.acf` files won't cut it, you will need `.pcf` constraint files.
+This is the real gotcha and the part that took the longest. Alchitry Labs has its own constraints file format called `.acf` (Alchitry constraints file). This is a completely different format from `.pcf` files used with Verilog. If you want to program your fpga using Apio and Verilog, `.acf` files won't cut it, you will need `.pcf` constraint files.
 
 ## Generate pcf files using Alchitry Labs
 
@@ -49,7 +49,7 @@ If you have the Br breakout board, generating the `.pcf` file is more work. Crea
 
 Create a new constraints file, I called mine `br.acf`.
 
-The breakout board has two banks, A and B. Each pin within these banks has a number. Within an Alchitry Lab project, your `.acf` file will refer to pins based on which bank it is in, and its number, like `A4` or `B10`. When Alchitry Labls generates the pcf file, it will map these names to the actual pin names the fpga uses.
+The breakout board has two banks, A and B. Each pin within these banks has a number. Within an Alchitry Lab project, your `.acf` file will refer to pins based on which bank it is in, and its number, like `A4` or `B10`. When Alchitry Labs generates the pcf file, it will map these names to the actual pin names the fpga uses.
 
 In `br.acf`, create all of the pins, like this...
 
@@ -69,7 +69,7 @@ STANDARD(LVCMOS33) { // standard 3.3V IO standard
 
 	...
 
-	in b[0] B3
+	pin b[0] B3
     pin b[1] B4
     pin b[2] B5
     pin b[3] B6
@@ -83,7 +83,7 @@ STANDARD(LVCMOS33) { // standard 3.3V IO standard
 }
 ```
 
-Bank A is fully connected to the fpga, so your constraint file should include all of them. Bank B is only partially connected, and so only a subset of pins will be present. [Here is my br.acf you can just download and use](/br.acf).
+Bank A is fully connected to the fpga, so your constraint file should include all of them. Bank B is only partially connected, and so only a subset of pins will be present. [Here is my br.acf you can just download and use](/br.acf). Or look at the end of this post for `.pcf` files you can use and skip this entire step :)
 
 Now you need to use every single pin in the project's module, or else Alchitry Labs will skip them when generating the `.pcf`. This simple module will do it:
 
@@ -99,7 +99,7 @@ module alchitry_top (
 }
 ```
 
-Now build this project, and grab the `merged_constraintss.pcf` file as before.
+Now build this project, and grab the `merged_constraints.pcf` file as before.
 
 Now you have all the pin constraints available to build constraints for your projects.
 
