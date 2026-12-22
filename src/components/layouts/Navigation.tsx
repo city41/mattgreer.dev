@@ -38,6 +38,7 @@ function Navigation({ className }: NavigationProps) {
 			)}
 		>
 			<ul className="flex flex-row space-x-1 sm:space-x-4 text-xs">
+				<NavLink href="/feed.xml">RSS feed</NavLink>
 				<NavLink href="/blog">Blog</NavLink>
 				<NavLink href="/about">About</NavLink>
 			</ul>
